@@ -2,7 +2,51 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1"><section>
+<h3>🔐 Créer un Compte</h3>
+<div class="paywall">
+<b>Pour utiliser Top Chrono, active ton Accès Premium.</b><br>
+<span style="font-size:13px">Accès complet : Commander, Suivre, Choisir ton Pressing.</span><br><br>
+<select id="typeCompte">
+<option value="client">Je suis CLIENT - Accès Premium</option>
+<option value="pressing">Je suis PRESSING - Abonnement Pro</option>
+</select>
+<select id="methode">
+<option>Airtel Money - RDC</option>
+<option>Orange Money</option>
+<option>M-Pesa</option>
+<option>Carte Visa / Mastercard</option>
+<option>Mobile Money - Autre pays</option>
+</select>
+<button class="btn btn-nuit" onclick="voirPrix()">💳 VOIR MON ACCÈS ET PAYER</button>
+<div id="prixCache" style="display:none;margin-top:12px;background:#fff;padding:12px;border-radius:10px">
+<p id="textePrix" style="font-weight:bold"></p>
+<p style="font-size:13px">Numéro Top Chrono : <b>097 955 57 62</b><br>Après paiement, ton compte se débloque.</p>
+<button class="btn btn-orange" onclick="payerAcces()">✅ J'AI PAYÉ - DÉBLOQUER MON COMPTE</button>
+<div id="formInscription" style="display:none;margin-top:12px">
+<input id="nomCompte" placeholder="Ton Nom / Nom du Pressing">
+<input id="emailCompte" placeholder="Email">
+<button class="btn btn-azur" onclick="creerCompte()">✅ CRÉER MON COMPTE</button>
+</div>
+</div>
+</div>function voirPrix(){
+let type=document.getElementById('typeCompte').value;
+let prix = type=="client" ? "CLIENT : Accès Premium - 5$ / mois" : "PRESSING : Abonnement Pro - 11$ / mois";
+document.getElementById('textePrix').innerText=prix;
+document.getElementById('prixCache').style.display='block';
+}
+function payerAcces(){
+let type=document.getElementById('typeCompte').value;
+let prix = type=="client" ? "5$ / mois Client" : "11$ / mois Pressing";
+let msg="Bonjour Top Chrono, je suis "+type+" ("+prix+"). J'ai payé mon accès. Voici ma preuve, débloquez mon compte.";
+window.open("https://wa.me/243979555762?text="+encodeURIComponent(msg),"_blank");
+document.getElementById('formInscription').style.display='block';
+}
+function creerCompte(){
+let nom=document.getElementById('nomCompte').value||'Utilisateur';
+alert('Félicitations '+nom+' ! Ton compte Premium est activé. Tu peux maintenant utiliser Top Chrono.');
+}
+</section>
 <title>TFC Top Chrono Pressing - Lubumbashi</title>
 <meta name="description" content="TFC Top Chrono Pressing à Lubumbashi. Lavage, Repassage, Couture, Livraison en 24h. Paiement Airtel Money 0979555762">
 <style>

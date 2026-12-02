@@ -1,6 +1,114 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Top Chrono Pressing - Mondial | Fièrement Congolais</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#F2F2F2;color:#001F3F}
+header{background:#001F3F;color:#fff;padding:14px;text-align:center;position:sticky;top:0}
+.logo{font-size:24px;font-weight:900}.logo span{color:#D4AF37}
+header p{color:#D4AF37;font-weight:bold;font-size:13px}
+.hero{background:linear-gradient(180deg,#001F3F,#0A1931);color:#fff;padding:30px 16px;text-align:center}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;font-weight:bold;font-size:16px;margin-top:10px;cursor:pointer;text-decoration:none;text-align:center}
+.btn-rouge{background:#E60000;color:#fff}.btn-orange{background:#FF6B00;color:#fff}.btn-azur{background:#00A8E8;color:#fff}.btn-nuit{background:#001F3F;color:#fff}
+section{padding:20px 15px;max-width:620px;margin:auto}
+.card{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px;border:1px solid #ddd}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:8px}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px}
+.paywall{background:#FFF8E1;border:2px solid #D4AF37;border-radius:14px;padding:15px;text-align:center}
+footer{background:#001F3F;color:#fff;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="logo">TOP CHRONO <span>PRESSING</span></div><p>🇨🇩 FIÈREMENT CONGOLAIS • MONDIAL 🌍</p></header>
+
+<div class="hero">
+<h2>Trouve ton Pressing<br>Partout dans le Monde</h2>
+<p>Choisis ton pays, ta ville, ton pressing préféré.<br>Commande, Paie, Suis tes habits en temps réel.</p>
+<select id="pays" onchange="changerPays()">
+<option value="RDC">🇨🇩 Congo RDC</option>
+<option value="Congo">🇨🇬 Congo Brazzaville</option>
+<option value="Angola">🇦🇴 Angola</option>
+<option value="Zambie">🇿🇲 Zambie</option>
+<option value="Kenya">🇰🇪 Kenya</option>
+<option value="France">🇫🇷 France</option>
+<option value="Belgique">🇧🇪 Belgique</option>
+<option value="USA">🇺🇸 USA</option>
+<option value="Canada">🇨🇦 Canada</option>
+</select>
+<input id="ville" placeholder="Ta ville : Ex: Lubumbashi, Kinshasa, Paris...">
+<button class="btn btn-orange" onclick="chercher()">🔍 TROUVER UN PRESSING PRÈS DE CHEZ MOI</button>
+</div>
+
+<section>
+<h3>🌍 Pressings Disponibles</h3>
+<div id="listePressing">
+<div class="card"><img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=800&q=80"><b>Top Chrono Pressing - Lubumbashi</b><br>⭐ 4.9 • 24h Chrono • Livraison à domicile<br><button class="btn btn-rouge" onclick="choisirPressing('Top Chrono - Lubumbashi')">Choisir ce Pressing</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=800&q=80"><b>Pressing Étoile - Kinshasa</b><br>⭐ 4.8 • Express 24h • Gombe<br><button class="btn btn-rouge" onclick="choisirPressing('Pressing Etoile - Kinshasa')">Choisir ce Pressing</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?w=800&q=80"><b>Clean Pro - Paris</b><br>⭐ 4.9 • Livraison à domicile • Paris<br><button class="btn btn-rouge" onclick="choisirPressing('Clean Pro - Paris')">Choisir ce Pressing</button></div>
+</div>
+<p style="font-size:13px;text-align:center">Ton pressing n'est pas là ? Il doit créer son compte en bas.</p>
+</section>
+
+<section>
+<h3>🔐 Créer un Compte - PAIEMENT D'ABORD</h3>
+<div class="paywall">
+<b>⚠️ RÈGLE TOP CHRONO : Pour utiliser l'app, tu dois d'abord payer ton accès.</b><br><br>
+<select id="typeCompte">
+<option value="client">Je suis CLIENT - Accès 2$ / an</option>
+<option value="pressing">Je suis PRESSING - Abonnement 10$ / mois</option>
+</select>
+<select id="methode">
+<option>Airtel Money - RDC</option>
+<option>Orange Money</option>
+<option>M-Pesa</option>
+<option>Carte Visa / Mastercard</option>
+<option>Mobile Money - Autre pays</option>
+</select>
+<p><b>Numéro Top Chrono Mondial : 097 955 57 62</b><br><span style="font-size:13px">Pour les autres pays, paie par carte ou Mobile Money de ton pays.</span></p>
+<button class="btn btn-nuit" onclick="payerAcces()">💳 1. J'AI PAYÉ MON ACCÈS</button>
+<div id="formInscription" style="display:none;margin-top:12px">
+<input id="nomCompte" placeholder="Ton Nom / Nom du Pressing">
+<input id="emailCompte" placeholder="Email">
+<input id="paysCompte" placeholder="Pays - Ville">
+<button class="btn btn-azur" onclick="creerCompte()">✅ 2. CRÉER MON COMPTE MAINTENANT</button>
+</div>
+</div>
+</section>
+
+<section>
+<h3>📍 Suivre Mes Habits</h3>
+<div class="card">
+<input id="codeSuivi" placeholder="Code : TC-...">
+<button class="btn btn-orange" onclick="alert('Suivi : Reçu ✅ -> Lavage 🧺 -> Repassage 👔 -> Livraison 🚀')">🔍 VOIR OÙ SONT MES HABITS</button>
+</div>
+</section>
+
+<footer><b>TOP CHRONO PRESSING</b><br><span style="color:#D4AF37">🇨🇩 FIÈREMENT CONGOLAIS • MONDIAL 🌍</span><br>© 2026 - Tous les pressings du monde, une seule app.</footer>
+
+<script>
+let pressingChoisi="Top Chrono - Lubumbashi";
+function choisirPressing(n){pressingChoisi=n;alert('Tu as choisi : '+n+'. Maintenant crée ton compte client en payant d’abord en bas.');window.location.hash='';}
+function chercher(){let v=document.getElementById('ville').value||'ta ville';let p=document.getElementById('pays').value;alert('Recherche de pressings à '+v+' ('+p+')... 3 pressings trouvés près de chez toi !');}
+function payerAcces(){
+let type=document.getElementById('typeCompte').value;
+let msg="Bonjour Top Chrono Mondial, je suis "+type+". J'ai payé mon accès pour créer mon compte. Voici ma preuve.";
+window.open("https://wa.me/243979555762?text="+encodeURIComponent(msg),"_blank");
+document.getElementById('formInscription').style.display='block';
+alert('Après ton paiement, remplis le formulaire juste en bas pour créer ton compte.');
+}
+function creerCompte(){
+let nom=document.getElementById('nomCompte').value||'Utilisateur';
+alert('Félicitations '+nom+' ! Ton compte est créé pour le pressing : '+pressingChoisi+'. Tu peux maintenant commander.');
+}
+function changerPays(){}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><section>
 <h3>🔐 Créer un Compte</h3>

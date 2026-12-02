@@ -1,1 +1,80 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TFC Pressing - Lubumbashi</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f2f4f8;color:#111}
+header{background:#0b2e6b;color:white;padding:20px;text-align:center}
+header h1{margin:0;font-size:28px} header p{margin:5px 0 0;opacity:.9}
+nav{display:flex;background:white;position:sticky;top:0;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+nav button{flex:1;padding:14px;border:0;background:white;font-weight:bold;cursor:pointer}
+nav button.active{background:#0b2e6b;color:white}
+main{padding:15px;max-width:700px;margin:auto}
+.card{background:white;padding:16px;border-radius:14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+.btn{width:100%;padding:14px;border:0;border-radius:10px;background:#ff9d00;color:white;font-weight:bold;font-size:17px;cursor:pointer}
+.btn-blue{background:#0b2e6b}
+.badge{padding:4px 10px;border-radius:20px;font-size:12px;color:white}
+.total{font-size:22px;font-weight:bold;text-align:right;margin:10px 0}
+.item{border-bottom:1px solid #eee;padding:10px 0}
+.small{color:#666;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>TFC PRESSING</h1><p>Lubumbashi • Lavage • Repassage • Nettoyage</p></header>
+<nav>
+<button id="b1" class="active" onclick="show(1)">Nouvelle Commande</button>
+<button id="b2" onclick="show(2)">Commandes</button>
+<button id="b3" onclick="show(3)">Clients</button>
+</nav>
+<main>
+<div id="p1">
+<div class="card">
+<h3>Nouvelle Commande</h3>
+<input id="nom" placeholder="Nom du client ex: Mama Marie">
+<input id="tel" placeholder="Téléphone ex: 097xxxxxxx">
+<select id="vetement">
+<option>Chemise</option><option>Pantalon</option><option>Robe</option><option>Costume / Veste</option><option>T-shirt</option><option>Drap / Couverture</option><option>Autre</option>
+</select>
+<select id="service">
+<option value="5000">Lavage Simple - 5.000 CDF</option>
+<option value="8000">Lavage + Repassage - 8.000 CDF</option>
+<option value="4000">Repassage Seul - 4.000 CDF</option>
+<option value="15000">Costume Complet - 15.000 CDF</option>
+<option value="20000">Drap / Couverture - 20.000 CDF</option>
+</select>
+<input id="qte" type="number" value="1" min="1" oninput="calc()">
+<input id="date" type="date">
+<div class="total">Total: <span id="total">5.000 CDF</span></div>
+<button class="btn" onclick="ajouter()">Enregistrer Commande</button>
+</div>
+</div>
+<div id="p2" style="display:none">
+<div class="card">
+<h3>Liste des Commandes</h3>
+<input id="recherche" placeholder="Rechercher un client..." oninput="afficher()">
+<div id="liste"></div>
+<button class="btn btn-blue" onclick="window.print()">Imprimer Recu / Liste</button>
+</div>
+</div>
+<div id="p3" style="display:none">
+<div class="card"><h3>Clients TFC</h3><div id="clients"></div><p class="small">Les clients sont enregistres automatiquement quand tu crees une commande.</p></div>
+</div>
+</main>
+<script>
+let commandes = JSON.parse(localStorage.getItem('tfc')||'[]');
+function calc(){let p=parseInt(document.getElementById('service').value);let q=parseInt(document.getElementById('qte').value)||1;document.getElementById('total').innerText=(p*q).toLocaleString('fr-FR')+' CDF';return p*q}
+document.getElementById('service').onchange=calc;
+function show(n){[1,2,3].forEach(i=>{document.getElementById('p'+i).style.display=i==n?'block':'none';document.getElementById('b'+i).classList.toggle('active',i==n)});afficher()}
+function ajouter(){let nom=document.getElementById('nom').value.trim();if(!nom){alert('Ecris le nom du client');return}let c={nom:nom,tel:document.getElementById('tel').value,vet:document.getElementById('vetement').value,serv:document.getElementById('service').selectedOptions[0].text,total:calc(),date:document.getElementById('date').value||new Date().toLocaleDateString('fr-FR'),statut:'Recu',id:Date.now()};commandes.unshift(c);localStorage.setItem('tfc',JSON.stringify(commandes));alert('Commande de '+nom+' enregistree : '+c.total.toLocaleString('fr-FR')+' CDF');document.getElementById('nom').value='';afficher();show(2)}
+function changer(id){let c=commandes.find(x=>x.id==id);let s=prompt('Statut: Recu, En cours, Pret, Livre',c.statut);if(s){c.statut=s;localStorage.setItem('tfc',JSON.stringify(commandes));afficher()}}
+function supprimer(id){if(confirm('Supprimer cette commande ?')){commandes=commandes.filter(x=>x.id!=id);localStorage.setItem('tfc',JSON.stringify(commandes));afficher()}}
+function afficher(){let f=(document.getElementById('recherche').value||'').toLowerCase();let html='';let clients={};commandes.filter(c=>c.nom.toLowerCase().includes(f)).forEach(c=>{clients[c.nom]=c.tel;let col=c.statut=='Pret'?'green':c.statut=='Livre'?'gray':c.statut=='En cours'?'orange':'#0b2e6b';html+='<div class="item"><b>'+c.nom+'</b> - '+c.vet+'<br><span class="small">'+c.serv+' • '+c.date+' • Tel: '+c.tel+'</span><br><b>'+c.total.toLocaleString('fr-FR')+' CDF</b> <span class="badge" style="background:'+col+'">'+c.statut+'</span><br><button onclick="changer('+c.id+')">Changer Statut</button> <button onclick="supprimer('+c.id+')">Supprimer</button></div>'});document.getElementById('liste').innerHTML=html||'<p>Aucune commande. Cree ta premiere commande !</p>';let ch='';Object.keys(clients).forEach(n=>{ch+='<div class="item"> <b>'+n+'</b> - '+clients[n]+'</div>'});document.getElementById('clients').innerHTML=ch||'Aucun client pour le moment.'}
+calc();afficher();
+</script>
+</body>
+</html>
